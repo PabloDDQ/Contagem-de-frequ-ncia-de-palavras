@@ -1,0 +1,128 @@
+📊 Contagem de Frequência de Palavras em C++
+👥 Integrantes do Grupo
+Pablo Duarte de Quadros
+📌 Descrição do Projeto
+
+Este projeto tem como objetivo analisar a frequência de palavras em textos utilizando estruturas de dados implementadas manualmente, conforme proposto na disciplina.
+
+Foram utilizadas:
+
+Tabela Hash (com listas encadeadas) para contagem de palavras
+Heap Máximo para obtenção das palavras mais frequentes
+Geradores pseudoaleatórios (LCG e XorShift) para criação de dados de teste
+Leitura de arquivo real para validação prática
+
+O sistema também realiza análise de desempenho, considerando:
+
+Tempo de execução
+Número de operações
+Uso de memória
+📁 Estrutura do Projeto
+projeto/
+├── include/
+│   ├── hash.h
+│   ├── heap.h
+│   ├── rng.h
+│   └── topk.h
+├── src/
+│   ├── hash.cpp
+│   ├── heap.cpp
+│   ├── rng.cpp
+│   ├── topk.cpp
+│   ├── analise_desempenho.cpp
+│   ├── contador.cpp
+│   └── gerador_texto.cpp
+├── entrada/
+│   └── texto_real.txt
+├── main.cpp
+└── README.md
+⚙️ Descrição dos Arquivos
+🔹 main.cpp
+Ponto de entrada do programa
+Chama a função analisar()
+🔹 analise_desempenho.cpp
+Controla a execução dos testes
+Realiza combinações entre:
+Tipos de hash
+Tipos de RNG
+Mede:
+Tempo
+Operações
+Memória
+🔹 hash.h / hash.cpp
+Implementação da tabela hash
+Utiliza listas encadeadas para tratar colisões
+Possui duas funções hash:
+hash1 → simples (soma de caracteres)
+hash2 → polinomial (melhor distribuição)
+Funções principais:
+insert() → insere ou incrementa
+get() → retorna frequência
+🔹 heap.h / heap.cpp
+Implementação de heap máximo
+Utilizado para ordenar palavras por frequência
+Operações:
+push()
+pop()
+Funções auxiliares:
+heapifyUp()
+heapifyDown()
+🔹 rng.h / rng.cpp
+Implementação de geradores pseudoaleatórios:
+LCG (Linear Congruential Generator)
+XorShift
+Utilizados para gerar textos artificiais
+Permitem testes reprodutíveis com seed
+🔹 gerador_texto.cpp
+Gera textos aleatórios a partir de um conjunto de palavras
+Utiliza RNG para simular diferentes entradas
+🔹 contador.cpp
+Processa o texto
+Realiza:
+Normalização (remove símbolos e padroniza)
+Inserção na hash
+🔹 topk.cpp
+Percorre a tabela hash
+Insere os dados no heap
+Retorna as K palavras mais frequentes
+🔹 entrada/texto_real.txt
+Arquivo de texto real utilizado para testes práticos
+▶️ Instruções de Execução
+🔧 Compilação
+
+Na raiz do projeto, execute:
+
+g++ -I include src/*.cpp -o programa
+▶️ Execução
+./programa
+📊 Execução dos Testes
+
+O programa executa automaticamente:
+
+🔹 Testes com dados artificiais
+Diferentes tamanhos:
+1000
+10000
+50000
+Combinações:
+Hash1 × Hash2
+LCG × XorShift
+🔹 Testes com dados reais
+Leitura do arquivo texto_real.txt
+Comparação entre funções hash
+📈 Saída do Programa
+
+O programa exibe:
+
+Tempo de execução
+Número de operações
+Uso estimado de memória
+Top 5 palavras mais frequentes
+🧠 Considerações
+A função hash influencia diretamente o número de colisões
+A hash polinomial apresentou melhor distribuição
+O heap permite obter os maiores elementos de forma eficiente
+O uso de seed garante reprodutibilidade dos testes
+Observações Finais
+
+Este trabalho demonstra a integração entre diferentes estruturas de dados e a importância da análise de desempenho na escolha de algoritmos.
